@@ -95,7 +95,7 @@ export function Debts() {
                   <td>{naira.format(d.paid_naira)}</td>
                   <td>
                     {outstanding > 0 ? (
-                      <strong style={{ color: '#ff8a8e' }}>
+                      <strong style={{ color: '#b42318' }}>
                         {naira.format(outstanding)}
                       </strong>
                     ) : (
