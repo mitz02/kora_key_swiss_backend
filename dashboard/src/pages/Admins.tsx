@@ -21,7 +21,7 @@ export function Admins() {
 
   const load = useCallback(() => {
     api<{ admins: AdminRow[] }>('/api/admin/admins')
-      .then((d) => setAdmins(d.admins))
+      .then((d) => setAdmins(d.admins ?? []))
       .catch((e: Error) => setError(e.message));
   }, []);
 

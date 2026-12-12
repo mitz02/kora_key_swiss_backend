@@ -18,7 +18,7 @@ export function QuickReplies() {
 
   const load = useCallback(() => {
     api<{ quickReplies: QuickReply[] }>('/api/admin/quick-replies')
-      .then((d) => setReplies(d.quickReplies))
+      .then((d) => setReplies(d.quickReplies ?? []))
       .catch((e: Error) => setError(e.message));
   }, []);
 

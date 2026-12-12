@@ -21,7 +21,7 @@ export function Products() {
 
   const load = useCallback(() => {
     api<{ products: Product[] }>('/api/admin/products')
-      .then((d) => setProducts(d.products))
+      .then((d) => setProducts(d.products ?? []))
       .catch((e: Error) => setError(e.message));
   }, []);
 

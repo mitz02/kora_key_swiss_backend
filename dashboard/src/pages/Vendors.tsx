@@ -20,7 +20,7 @@ export function Vendors() {
 
   const load = useCallback(() => {
     api<{ vendors: Vendor[] }>('/api/admin/vendors')
-      .then((d) => setVendors(d.vendors))
+      .then((d) => setVendors(d.vendors ?? []))
       .catch((e: Error) => setError(e.message));
   }, []);
 

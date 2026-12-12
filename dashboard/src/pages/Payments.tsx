@@ -88,7 +88,7 @@ export function Payments() {
     if (typeFilter) params.set('type', typeFilter);
     params.set('limit', '200');
     api<{ transactions: Txn[] }>(`/api/admin/payments/transactions?${params}`)
-      .then((d) => setTxns(d.transactions))
+      .then((d) => setTxns(d.transactions ?? []))
       .catch((e: Error) => setError(e.message));
   }, [statusFilter, typeFilter]);
 
@@ -102,12 +102,12 @@ export function Payments() {
     if (tab === 'transactions') loadTxns();
     if (tab === 'wallets' && wallets === null) {
       api<{ wallets: Wallet[] }>('/api/admin/payments/wallets')
-        .then((d) => setWallets(d.wallets))
+        .then((d) => setWallets(d.wallets ?? []))
         .catch((e: Error) => setError(e.message));
     }
     if (tab === 'accounts' && accounts === null) {
       api<{ virtualAccounts: VirtualAccount[] }>('/api/admin/payments/virtual-accounts')
-        .then((d) => setAccounts(d.virtualAccounts))
+        .then((d) => setAccounts(d.virtualAccounts ?? []))
         .catch((e: Error) => setError(e.message));
     }
   }, [tab, loadTxns, wallets, accounts]);

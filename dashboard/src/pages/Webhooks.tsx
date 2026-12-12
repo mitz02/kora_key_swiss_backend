@@ -57,7 +57,7 @@ export function Webhooks() {
     params.set('limit', '200');
     if (outcomeFilter) params.set('outcome', outcomeFilter);
     api<{ events: WebhookEvent[] }>(`/api/admin/payments/webhook-events?${params}`)
-      .then((d) => setEvents(d.events))
+      .then((d) => setEvents(d.events ?? []))
       .catch((e: Error) => setError(e.message));
   }, [outcomeFilter]);
 

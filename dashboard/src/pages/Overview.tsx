@@ -60,7 +60,7 @@ export function Overview() {
       .then((d) => setStats(d.stats))
       .catch((e: Error) => setError(e.message));
     api<{ entries: AuditEntry[] }>('/api/admin/audit-log?limit=8')
-      .then((d) => setRecent(d.entries))
+      .then((d) => setRecent(d.entries ?? []))
       .catch(() => {});
   }, []);
 
@@ -126,7 +126,7 @@ export function Overview() {
           <i className="bi bi-journal-text" />
           Recent admin activity
         </div>
-        {recent.length === 0 ? (
+        {(recent?.length ?? 0) === 0 ? (
           <div className="empty-state">
             <i className="bi bi-journal-text" />
             No admin activity yet.

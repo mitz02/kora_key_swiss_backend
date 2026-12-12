@@ -20,7 +20,7 @@ export function Debts() {
 
   const load = useCallback(() => {
     api<{ debts: Debt[] }>('/api/admin/debts')
-      .then((d) => setDebts(d.debts))
+      .then((d) => setDebts(d.debts ?? []))
       .catch((e: Error) => setError(e.message));
   }, []);
 

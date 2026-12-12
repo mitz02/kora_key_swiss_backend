@@ -18,7 +18,7 @@ export function AuditLog() {
 
   useEffect(() => {
     api<{ entries: AuditEntry[] }>('/api/admin/audit-log?limit=200')
-      .then((d) => setEntries(d.entries))
+      .then((d) => setEntries(d.entries ?? []))
       .catch((e: Error) => setError(e.message));
   }, []);
 

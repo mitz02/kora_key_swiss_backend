@@ -19,7 +19,7 @@ export function Config() {
   const load = useCallback(() => {
     api<{ config: Record<string, unknown> }>('/api/admin/config')
       .then((d) => {
-        const list: ConfigEntry[] = Object.entries(d.config).map(([key, value]) => ({
+        const list: ConfigEntry[] = Object.entries(d.config ?? {}).map(([key, value]) => ({
           key,
           value,
           updated_at: '',
