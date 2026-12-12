@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci && cd dashboard && npm ci",
+  "buildCommand": "npm run build && cd dashboard && npm run build",
+  "outputDirectory": "dashboard/dist",
+  "rewrites": [
+    { "source": "/:path((?!api/|health$).*)", "destination": "/index.html" }
+  ]
+}
