@@ -108,7 +108,7 @@ export async function createVirtualAccount(
       customer_identifier: input.customerIdentifier,
       first_name: input.firstName,
       last_name: input.lastName,
-      middle_name: input.middleName ?? '',
+      ...(input.middleName ? { middle_name: input.middleName } : {}),
       mobile_num: input.mobileNum,
       email: input.email,
       bvn: input.bvn,
