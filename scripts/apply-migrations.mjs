@@ -38,7 +38,7 @@ async function connect() {
   throw lastErr;
 }
 
-const files = ['0001_init.sql', '0002_admin.sql', '0003_payments.sql', '0004_payment_logs.sql'];
+const files = ['0001_init.sql', '0002_admin.sql', '0003_payments.sql', '0004_payment_logs.sql', '0005_push_tokens.sql'];
 
 function splitStatements(sql) {
   // Split on top-level semicolons; ignore those inside --, /* */, $$, and '…'.

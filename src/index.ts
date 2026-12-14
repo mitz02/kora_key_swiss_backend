@@ -10,6 +10,7 @@ import { receiptsRouter } from './routes/receipts.js';
 import { aiRouter } from './routes/ai.js';
 import { adminRouter } from './routes/admin.js';
 import { paymentsRouter, paymentsWebhookRouter } from './routes/payments.js';
+import { notificationsRouter } from './routes/notifications.js';
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.use('/api/admin', adminRouter);
 // Squad webhook first — no JWT; signature verified inside the handler.
 app.use('/api/payments/webhooks', paymentsWebhookRouter);
 app.use('/api/payments', paymentsRouter);
+app.use('/api/notifications', notificationsRouter);
 
 // Serve the built admin dashboard (backend/dashboard/dist) when present.
 // Works from both src/ (tsx dev) and dist/ (compiled) since they sit one level deep.
@@ -47,7 +49,7 @@ app.use((_req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
-if (!process.env.VERCEL) {
+if (!process.env.VERCEL && !process.env.NETLIFY) {
   app.listen(config.port, () => {
     // eslint-disable-next-line no-console
     console.log(`korakey-backend listening on http://localhost:${config.port}`);

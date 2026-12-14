@@ -13,6 +13,7 @@ import {
   type TransferData,
 } from '../lib/squad.js';
 import { config } from '../config.js';
+import { sendVendorPush } from '../lib/push.js';
 
 export const paymentsRouter = Router();
 
@@ -598,6 +599,15 @@ async function logWebhookEvent(entry: {
  * Configure this URL in Squad Dashboard → Profile → API & Webhook.
  * Set SQUAD_WEBHOOK_SECRET (or SQUAD_SECRET_KEY) for HMAC validation.
  */
+
+/** GET — reachability ping when the URL is pasted into Squad's dashboard. */
+paymentsWebhookRouter.get('/squad', (_req, res) => {
+  res.json({
+    response_code: 200,
+    response_description: 'KoraKey Squad webhook endpoint is live',
+  });
+});
+
 paymentsWebhookRouter.post('/squad', async (req, res) => {
   const signature = req.header('x-squad-signature') ?? undefined;
   const body = req.body;
@@ -785,6 +795,23 @@ paymentsWebhookRouter.post('/squad', async (req, res) => {
       reference,
       payload,
     });
+
+    if (!alreadyProcessed) {
+      // Best-effort, but awaited: a floating promise is killed when the
+      // serverless invocation returns, so the push would silently never send.
+      // sendVendorPush never throws.
+      await sendVendorPush(
+        vendorId,
+        'Payment received',
+        `NGN ${principalNaira.toLocaleString('en-NG')} credited to your wallet`,
+        {
+          type: 'payment',
+          id: reference,
+          amountNaira: String(principalNaira),
+          sender: payload.sender_name ?? '',
+        },
+      );
+    }
 
     return res.status(200).json({
       response_code: 200,

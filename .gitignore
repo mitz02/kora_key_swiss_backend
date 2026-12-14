@@ -11,3 +11,6 @@ supabase/.branches/
 .env*
 
 dashboard/tsconfig.tsbuildinfo
+
+# Local Netlify folder
+.netlify
