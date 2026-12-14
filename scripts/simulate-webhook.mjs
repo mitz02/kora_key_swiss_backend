@@ -43,8 +43,8 @@ if (!secret) {
 const baseUrl = arg('--url', 'https://korakey-backend.netlify.app');
 const virtualAccount = arg('--va', '9699229266');
 const customerIdentifier = arg('--customer-id', 'KKC9EE4BEC909B');
-const amount = arg('--amount', '2000');
-const sender = arg('--sender', 'Adaeze Okafor');
+const amount = arg('--amount', '3000');
+const sender = arg('--sender', 'Edwin Odogo');
 const reference = arg('--ref', `SIM${Date.now()}${crypto.randomBytes(3).toString('hex').toUpperCase()}`);
 
 const payload = {

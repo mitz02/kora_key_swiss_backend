@@ -10,7 +10,7 @@ const registerSchema = z.object({
     .string()
     .min(1)
     .max(512)
-    .regex(/^Expo(?:nent)?PushToken\[[^\]]+\]$/, 'Invalid Expo push token'),
+    .regex(/^(?:Expo(?:nent)?PushToken\[[^\]]+\]|fcm:[^\s]+)$/, 'Invalid push token'),
 });
 
 notificationsRouter.use(requireAuth);
